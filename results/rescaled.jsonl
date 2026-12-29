@@ -1,0 +1,80 @@
+{"port": "Sydney", "seed": 1, "nu": 0.0, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.018215241365513446, "rescaled": 0.015291642604922329}
+{"port": "Melbourne", "seed": 1, "nu": 0.0, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.016950558178301156, "rescaled": 0.013279243451397527}
+{"port": "Sydney", "seed": 2, "nu": 0.0, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.019807736819945188, "rescaled": 0.0158269653675569}
+{"port": "Melbourne", "seed": 2, "nu": 0.0, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.018487740652513462, "rescaled": 0.01406942132139588}
+{"port": "Sydney", "seed": 3, "nu": 0.0, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.016856584593256896, "rescaled": 0.013807967164656931}
+{"port": "Melbourne", "seed": 3, "nu": 0.0, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.019528421311352906, "rescaled": 0.01549537662484557}
+{"port": "Sydney", "seed": 4, "nu": 0.0, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.014698136589714084, "rescaled": 0.011318284532390255}
+{"port": "Melbourne", "seed": 4, "nu": 0.0, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.014950332670403688, "rescaled": 0.011895877910279129}
+{"port": "Sydney", "seed": 5, "nu": 0.0, "q": 0.01, "factor": 1.02, "need_first": 0.011224591362688496, "rescaled": 0.01026797359743803}
+{"port": "Melbourne", "seed": 5, "nu": 0.0, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.015715776423963934, "rescaled": 0.012907592988472771}
+{"port": "Sydney", "seed": 1, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.03394142341730033, "rescaled": 0.01670219749615054}
+{"port": "Melbourne", "seed": 1, "nu": 0.0, "q": 0.02, "factor": 1.08, "need_first": 0.026288109433140194, "rescaled": 0.011625990494714467}
+{"port": "Sydney", "seed": 2, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.030273466899786827, "rescaled": 0.014751312184483334}
+{"port": "Melbourne", "seed": 2, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.02990871075648216, "rescaled": 0.01322134935095387}
+{"port": "Sydney", "seed": 3, "nu": 0.0, "q": 0.02, "factor": 1.08, "need_first": 0.028127621244806278, "rescaled": 0.01427817809618448}
+{"port": "Melbourne", "seed": 3, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.029354450351885664, "rescaled": 0.013209173161271348}
+{"port": "Sydney", "seed": 4, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.029168075097867563, "rescaled": 0.011617038731481122}
+{"port": "Melbourne", "seed": 4, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.02765941418657092, "rescaled": 0.012438814775212803}
+{"port": "Sydney", "seed": 5, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.030458957099569695, "rescaled": 0.01618030854461816}
+{"port": "Melbourne", "seed": 5, "nu": 0.0, "q": 0.02, "factor": 1.09, "need_first": 0.03105572716076188, "rescaled": 0.014769555858635597}
+{"port": "Sydney", "seed": 1, "nu": 0.0, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.04073548265368521, "rescaled": 0.013023452661061752}
+{"port": "Melbourne", "seed": 1, "nu": 0.0, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.039750112805545745, "rescaled": 0.011376308285331316}
+{"port": "Sydney", "seed": 2, "nu": 0.0, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03907981966155272, "rescaled": 0.012793711465277191}
+{"port": "Melbourne", "seed": 2, "nu": 0.0, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.03502202590235415, "rescaled": 0.01000905077717884}
+{"port": "Sydney", "seed": 3, "nu": 0.0, "q": 0.05, "factor": 1.1600000000000004, "need_first": 0.04780922042585689, "rescaled": 0.013599805355419381}
+{"port": "Melbourne", "seed": 3, "nu": 0.0, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03733434442657857, "rescaled": 0.011258536495389437}
+{"port": "Sydney", "seed": 4, "nu": 0.0, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03722319806323915, "rescaled": 0.00915286004532212}
+{"port": "Melbourne", "seed": 4, "nu": 0.0, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.03664959175269722, "rescaled": 0.010590797866874002}
+{"port": "Sydney", "seed": 5, "nu": 0.0, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.03680602392116383, "rescaled": 0.014893151166740948}
+{"port": "Melbourne", "seed": 5, "nu": 0.0, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.03601830101485248, "rescaled": 0.011900523373081784}
+{"port": "Sydney", "seed": 1, "nu": 0.0, "q": 0.1, "factor": 1.1700000000000004, "need_first": 0.0372446051753752, "rescaled": 0.009114645421284484}
+{"port": "Melbourne", "seed": 1, "nu": 0.0, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.04066577177435393, "rescaled": 0.007817209223213828}
+{"port": "Sydney", "seed": 2, "nu": 0.0, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.04306993412498383, "rescaled": 0.009025056283173294}
+{"port": "Melbourne", "seed": 2, "nu": 0.0, "q": 0.1, "factor": 1.1900000000000002, "need_first": 0.045174374976725495, "rescaled": 0.008342734168524046}
+{"port": "Sydney", "seed": 3, "nu": 0.0, "q": 0.1, "factor": 1.1900000000000002, "need_first": 0.043434935434631505, "rescaled": 0.008831317569769404}
+{"port": "Melbourne", "seed": 3, "nu": 0.0, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.042541979247265216, "rescaled": 0.008114927727580046}
+{"port": "Sydney", "seed": 4, "nu": 0.0, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.04099106300664501, "rescaled": 0.006359278757676057}
+{"port": "Melbourne", "seed": 4, "nu": 0.0, "q": 0.1, "factor": 1.2000000000000002, "need_first": 0.04678547009239464, "rescaled": 0.009197339806291671}
+{"port": "Sydney", "seed": 5, "nu": 0.0, "q": 0.1, "factor": 1.1600000000000004, "need_first": 0.037653498881253356, "rescaled": 0.010926903430810375}
+{"port": "Melbourne", "seed": 5, "nu": 0.0, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.041148687493555824, "rescaled": 0.009209317620765045}
+{"port": "Sydney", "seed": 1, "nu": 0.05, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.015626875732872803, "rescaled": 0.013339322767589978}
+{"port": "Melbourne", "seed": 1, "nu": 0.05, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.014683115541006986, "rescaled": 0.011923993624513907}
+{"port": "Sydney", "seed": 2, "nu": 0.05, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.017321858067329776, "rescaled": 0.014203831902256825}
+{"port": "Melbourne", "seed": 2, "nu": 0.05, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.015999777524256853, "rescaled": 0.012541646014126107}
+{"port": "Sydney", "seed": 3, "nu": 0.05, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.014558194065897423, "rescaled": 0.012120082793732445}
+{"port": "Melbourne", "seed": 3, "nu": 0.05, "q": 0.01, "factor": 1.0400000000000003, "need_first": 0.01692827420940901, "rescaled": 0.013839803193916644}
+{"port": "Sydney", "seed": 4, "nu": 0.05, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.012596903339031185, "rescaled": 0.009890112205193313}
+{"port": "Melbourne", "seed": 4, "nu": 0.05, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.012930566581869751, "rescaled": 0.010705490368060122}
+{"port": "Sydney", "seed": 5, "nu": 0.05, "q": 0.01, "factor": 1.02, "need_first": 0.00970789830254648, "rescaled": 0.009004550163867142}
+{"port": "Melbourne", "seed": 5, "nu": 0.05, "q": 0.01, "factor": 1.0300000000000002, "need_first": 0.013511630093412164, "rescaled": 0.01137719577585794}
+{"port": "Sydney", "seed": 1, "nu": 0.05, "q": 0.02, "factor": 1.08, "need_first": 0.028570524707589806, "rescaled": 0.014781912202067371}
+{"port": "Melbourne", "seed": 1, "nu": 0.05, "q": 0.02, "factor": 1.09, "need_first": 0.02875156974665205, "rescaled": 0.012386691715086107}
+{"port": "Sydney", "seed": 2, "nu": 0.05, "q": 0.02, "factor": 1.08, "need_first": 0.025182961475686882, "rescaled": 0.013344975093821265}
+{"port": "Melbourne", "seed": 2, "nu": 0.05, "q": 0.02, "factor": 1.09, "need_first": 0.030346545026712635, "rescaled": 0.013024111138514982}
+{"port": "Sydney", "seed": 3, "nu": 0.05, "q": 0.02, "factor": 1.08, "need_first": 0.02799660401667836, "rescaled": 0.013896081571967978}
+{"port": "Melbourne", "seed": 3, "nu": 0.05, "q": 0.02, "factor": 1.08, "need_first": 0.02705735516122676, "rescaled": 0.01246989328814907}
+{"port": "Sydney", "seed": 4, "nu": 0.05, "q": 0.02, "factor": 1.09, "need_first": 0.02597928872900379, "rescaled": 0.010555590507004275}
+{"port": "Melbourne", "seed": 4, "nu": 0.05, "q": 0.02, "factor": 1.08, "need_first": 0.026190220382701135, "rescaled": 0.012092558578168155}
+{"port": "Sydney", "seed": 5, "nu": 0.05, "q": 0.02, "factor": 1.09, "need_first": 0.031799704047192456, "rescaled": 0.015818835953456123}
+{"port": "Melbourne", "seed": 5, "nu": 0.05, "q": 0.02, "factor": 1.08, "need_first": 0.0265875344227815, "rescaled": 0.01257407028286317}
+{"port": "Sydney", "seed": 1, "nu": 0.05, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03755238710949982, "rescaled": 0.01149673897732506, "slots": 1.448016163903631, "slots_need_first": 1.2578485389960141}
+{"port": "Melbourne", "seed": 1, "nu": 0.05, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.0373436711124866, "rescaled": 0.010901053917672154, "slots": 1.4413073431395442, "slots_need_first": 1.255600714593987}
+{"port": "Sydney", "seed": 2, "nu": 0.05, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.031062431971059956, "rescaled": 0.010952528725399313, "slots": 1.454354078622578, "slots_need_first": 1.2795702330358942}
+{"port": "Melbourne", "seed": 2, "nu": 0.05, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.0329404876836934, "rescaled": 0.009653543121719954, "slots": 1.4424606410896625, "slots_need_first": 1.263318560330323}
+{"port": "Sydney", "seed": 3, "nu": 0.05, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03665096427835257, "rescaled": 0.010643003876940282, "slots": 1.4335487520937813, "slots_need_first": 1.2493139528275379}
+{"port": "Melbourne", "seed": 3, "nu": 0.05, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03645754241188648, "rescaled": 0.010861829504029918, "slots": 1.4438647584266626, "slots_need_first": 1.2561632328121222}
+{"port": "Sydney", "seed": 4, "nu": 0.05, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03804707133556029, "rescaled": 0.009218624587719715, "slots": 1.4329130378933563, "slots_need_first": 1.243489329379959}
+{"port": "Melbourne", "seed": 4, "nu": 0.05, "q": 0.05, "factor": 1.1400000000000003, "need_first": 0.03813733090995641, "rescaled": 0.01121634450886222, "slots": 1.4304433880754646, "slots_need_first": 1.2462734923474805}
+{"port": "Sydney", "seed": 5, "nu": 0.05, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.03687799310842044, "rescaled": 0.01414285195740761, "slots": 1.4502091937481267, "slots_need_first": 1.255379469370223}
+{"port": "Melbourne", "seed": 5, "nu": 0.05, "q": 0.05, "factor": 1.1300000000000003, "need_first": 0.03570020044414823, "rescaled": 0.010745051858332078, "slots": 1.4294969908882897, "slots_need_first": 1.2491202422965424}
+{"port": "Sydney", "seed": 1, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.03900041012591515, "rescaled": 0.008181048363328003, "slots": 1.740516163903631, "slots_need_first": 1.4638264956517273}
+{"port": "Melbourne", "seed": 1, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.03998653906702887, "rescaled": 0.007060539611892791, "slots": 1.7344218053311233, "slots_need_first": 1.4649724398268908}
+{"port": "Sydney", "seed": 2, "nu": 0.05, "q": 0.1, "factor": 1.1700000000000004, "need_first": 0.03909272392072327, "rescaled": 0.008544436816646517, "slots": 1.7464989739058538, "slots_need_first": 1.4789153375024353}
+{"port": "Melbourne", "seed": 2, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.041519454614836526, "rescaled": 0.006867868513458442, "slots": 1.7200726882588837, "slots_need_first": 1.4545928998762792}
+{"port": "Sydney", "seed": 3, "nu": 0.05, "q": 0.1, "factor": 1.1700000000000004, "need_first": 0.03740676308648627, "rescaled": 0.007345549756983649, "slots": 1.71462018066521, "slots_need_first": 1.453091023266148}
+{"port": "Melbourne", "seed": 3, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.041968882347633185, "rescaled": 0.008444024454374421, "slots": 1.7227938012835977, "slots_need_first": 1.458743359415023}
+{"port": "Sydney", "seed": 4, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.03830281662660728, "rescaled": 0.0056215285739029675, "slots": 1.7196172019058438, "slots_need_first": 1.45171024738479}
+{"port": "Melbourne", "seed": 4, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.04159863987545864, "rescaled": 0.008469223505512602, "slots": 1.720086245218321, "slots_need_first": 1.448419188636194}
+{"port": "Sydney", "seed": 5, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.044505059120401036, "rescaled": 0.011781566602063087, "slots": 1.7360055215784673, "slots_need_first": 1.4517814598133782}
+{"port": "Melbourne", "seed": 5, "nu": 0.05, "q": 0.1, "factor": 1.1800000000000002, "need_first": 0.040182521553028705, "rescaled": 0.008536891043442463, "slots": 1.7181485580686158, "slots_need_first": 1.4487271803455115}

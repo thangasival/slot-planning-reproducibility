@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it."
+title: "Code and data for: Container terminal truck appointment quotas under no-shows and gate closures: A multistage stochastic optimization approach"
+type: software
+authors:
+  - family-names: Thangavel
+    given-names: Sivalingam
+    orcid: "https://orcid.org/0009-0009-4891-8519"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-29

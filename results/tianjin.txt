@@ -1,0 +1,7 @@
+Sydney generator daily cv 0.58
+Melbourne generator daily cv 0.53
+q 0.0047 need-first 0.00 buffer 0.00 ignore 0.00 gap 2.71 slots 1.000 LPslots 1.000 gain 0.028 | need-first by window [0.   0.01 0.  ]
+q 0.0100 need-first 1.85 buffer 1.49 ignore 1.85 gap 3.29 slots 1.063 LPslots 1.000 gain 0.025 | need-first by window [1.33 2.22 2.  ]
+q 0.0200 need-first 2.83 buffer 3.11 ignore 8.89 gap 2.54 slots 1.155 LPslots 1.054 gain 0.030 | need-first by window [2.59 2.94 2.95]
+q 0.0500 need-first 3.69 buffer 4.25 ignore 31.32 gap 1.39 slots 1.378 LPslots 1.198 gain 0.037 | need-first by window [3.78 3.63 3.66]
+q 0.1000 need-first 4.10 buffer 4.67 ignore 60.87 gap 0.99 slots 1.653 LPslots 1.395 gain 0.042 | need-first by window [4.04 4.06 4.21]

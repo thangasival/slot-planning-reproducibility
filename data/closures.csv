@@ -1,0 +1,13 @@
+site,first_day,last_day,weekdays_closed,cause,basis,source
+Port Houston,2021-02-15,2021-02-18,4,winter storm,reported,https://www.dsv.com/en-us/about-dsv/press/news/us/2021/02/port-of-houston-closed-monday
+Port Houston,2021-07-27,2021-07-29,3,hardware failure (reopened Thursday 3 pm),reported,https://www.businesswire.com/news/home/20210729006232/en/Port-Houston-Reopens-Container-Terminals
+Port Houston,2021-09-14,2021-09-14,1,Hurricane Nicholas,reported,https://ca.news.yahoo.com/port-houston-ship-channel-remain-182435494.html
+Port Houston,2024-07-08,2024-07-09,2,Hurricane Beryl,reported,https://www.yahoo.com/news/port-houston-reopens-aftermath-hurricane-142342906.html
+Port Houston,2024-10-01,2024-10-03,3,dockworker strike,reported,https://worldcargonews.com/?p=50514
+Port Houston,2025-01-21,2025-01-22,2,winter storm,reported,worldcargonews.com
+Port Houston,2026-01-26,2026-01-26,1,winter storm (Monday morning),reported,https://en.portnews.ru/news/print/387156/
+DP World Sydney,2023-10-20,2023-10-20,1,24-hour stoppage,announced,https://www.ddwlogistics.com/news/dp-world-industrial-action
+DP World Sydney,2023-11-10,2023-11-12,1,cyber incident (Friday to Sunday),reported,https://www.dpworld.com/australia/contact-us/cybersecurity-incident
+DP World Sydney,2023-11-27,2023-11-27,1,24-hour stoppage,announced,https://icsgloballogistics.com/dp-world-port-botany-protest-strike-action-terminals-congestion/
+DP World Sydney,2024-01-08,2024-01-08,1,receival and delivery stoppage,announced,https://www.tomax.com.au/uploads/Tomax%20Newsletter%20Issue%20154.pdf
+DP World Sydney,2024-01-19,2024-01-19,1,24-hour truck ban,announced,https://myemail.constantcontact.com/Terminal---Port-Operations-Update---January-2024-.html
