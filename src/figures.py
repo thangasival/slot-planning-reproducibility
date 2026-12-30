@@ -23,7 +23,7 @@ def fig2():
         b=[np.median([r['slots'] for r in sel(nu,q)]) for q in Q]; n=[np.median([r['need_first_slots'] for r in sel(nu,q)]) for q in Q]
         ax.plot(x,b,'-'+mk,color=c,ms=5,lw=1.8); ax.plot(x,n,'--',color=c,lw=1.2); ax.text(4.1,b[-1]+(.012 if nu==.05 else -.012 if nu==0 else 0),l,va='center',fontsize=9.5)
     for v,l in ((1.70,'Sydney 1.70'),(1.38,'Melbourne 1.38'),(1.25,'Lyttelton 1.25')): ax.axhline(v,color=C['g'],lw=.8,ls=':',xmax=.79); ax.text(-.12,v+.012,l,color='#455A64',fontsize=8.7,va='bottom')
-    ax.plot([],[],'-',color='#1C262B',lw=1.8,label='best plan found'); ax.plot([],[],'--',color='#1C262B',lw=1.2,label='neediest-first linear program'); ax.plot([],[],':',color=C['g'],lw=1,label='slots offered per slot used, published'); ax.legend(frameon=False,fontsize=8.7,loc='upper left',bbox_to_anchor=(0,1.17),ncol=3,columnspacing=1.1,handlelength=2.1)
+    ax.plot([],[],'-',color='#1C262B',lw=1.8,label='best plan found'); ax.plot([],[],'--',color='#1C262B',lw=1.2,label='neediest-first linear program'); ax.plot([],[],':',color=C['g'],lw=1,label='published ratios (see caption)'); ax.legend(frameon=False,fontsize=8.7,loc='upper left',bbox_to_anchor=(0,1.17),ncol=3,columnspacing=1.1,handlelength=2.1)
     ax.set_xticks(x,['0.5%','1%','2%','5%','10%']); ax.set_xlim(-.15,5.05); ax.set_ylim(.95,1.95); ax.set_xlabel('Chance that an open gate closes the next day'); ax.set_ylabel('Slots offered per ready box'); save(f,3)
 def fig4():
     """Figure 2: merging rules by size of the graph (known demand), and against the full tree (uncertain demand); lines are medians, bands the middle 80% of cases"""

@@ -37,13 +37,14 @@ def gate_graph(I,z,f,M=4):
     g=merge_graph(I,M); J=len(z); r=lambda a:np.repeat(np.asarray(a)[:,None],J,1); return dict(day=g['day'],open=g['open'],p=g['p'],n1=r(g['c1']),n0=r(g['c0']),z=np.asarray(z,float),f=np.asarray(f,float))
 def bound(I,G,cuts=True,imitate=True,plan=None,solver='ipm',slack=0.):
     """Theorem 3 with random demand: value and safe value of the program (LB) on any merged graph. Needs the same class mix on every day."""
+    end=getattr(I,'end',I.g); assert end==I.g or not cuts,'the cuts assume that a box left at the end costs the premium price'
     T,m=I.T,I.m; z,f=G['z'],G['f']; J=len(z); sd=np.asarray(G['day']); so=np.asarray(G['open']).astype(bool); sp_=np.asarray(G['p']); n=len(sd); N=n*J
     par=np.repeat(np.arange(n),J); jj=np.tile(np.arange(J),n); day,op,p=sd[par],so[par],sp_[par]*f[jj]; on=np.flatnonzero(op); K=len(on); sid=np.full(N,-1); sid[on]=np.arange(K); ks=range(m); nu=I.nu; a=1-nu
     D=I.d.sum(1); h=I.d.sum(0)/I.d.sum(); assert np.abs(I.d-D[:,None]*h).max()<1e-9*max(1,D.max()),'days must have the same class mix'
     # columns: plan T | start backlog n*m | backlog N*m | slots K*m | premium K*m | running totals
     b0=lambda i,k:T+i*m+k; B=lambda i,k:T+n*m+i*m+k; S=lambda i,k:T+(n+N)*m+sid[i]*m+k; Y=lambda i,k:T+(n+N+K)*m+sid[i]*m+k; nc=T+(n+N+2*K)*m; al=np.arange(N); an=np.arange(n)
     cost=np.zeros(nc); cost[:T]=I.c
-    for k in ks: cost[B(al,k)]=p*(I.w[k]+I.lam+np.where(day==T,I.g,0)); cost[Y(on,k)]=p[on]*I.g*a
+    for k in ks: cost[B(al,k)]=p*(I.w[k]+I.lam+np.where(day==T,end,0)); cost[Y(on,k)]=p[on]*I.g*a
     R,Q,V,L,H=[],[],[],[],[]; r=0
     def add(rw,c,v): R.append(np.asarray(rw)); Q.append(np.asarray(c)); V.append(np.broadcast_to(v,np.shape(rw)).astype(float))
     def rows(k,lo,hi):
@@ -94,7 +95,7 @@ def factor(G,x,lo=.9,hi=2.6):
     """best single factor for a plan, under first-come booking"""
     f=lambda k:G.solve(k*x,1e-6); ks=np.arange(lo,hi,.1); k=ks[np.argmin([f(a) for a in ks])]; fi=np.arange(max(.05,k-.1),k+.101,.02); return fi[np.argmin([f(a) for a in fi])]
 def plan(I,z=(1.,),f=(1.,),classes=32,bclasses=16,rounds=2):
-    """Algorithm 2: search from three starts, polish, certify on the plan's own graph, repeat if the bound's plan helps."""
+    """Algorithm 2: search from three starts, polish, bound on the plan's own graph, repeat if the bound's plan helps."""
     G=DGraph(I,z,f,classes); t0=time.time(); x0=base_plan(I); k=factor(G,x0); starts=[x0*k,bound(I,gate_graph(I,z,f,4),imitate=False)['x']]; ev=0; rs=[]
     for s in starts: rs.append(G.search(s,steps=(.2,.07,.02),reach=0)); ev+=G.evals
     c,x=G.search(min(rs,key=lambda a:a[0])[1],steps=(.03,.01,.004),reach=2); ev+=G.evals; ts=time.time()-t0; lb=-1e99; bounds=[]
@@ -112,5 +113,5 @@ def neediest(I,z,f,classes=16,rounds=6):
     return X[int(np.argmin(V))]
 def judge(I,x,z,f,classes=128,n=20000): E=DGraph(I,z,f,classes); E.solve(x); E.certify(n); return E
 def certificate(I,P,z=(1.,),f=(1.,)):
-    """certified gap of a plan returned by either planner, judged on a graph fine enough that owners could gain almost nothing"""
+    """gap to the lower bound of a plan returned by either planner, judged on a graph fine enough that owners could gain almost nothing"""
     return certified_gap(P,judge(I,P['x'],z,f,1024))

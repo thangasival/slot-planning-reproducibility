@@ -1,7 +1,7 @@
 """Neediest-first program on the general benchmark: the round it would choose itself against the best round in hindsight (up to eight rounds)."""
-import sys,json,numpy as np; from benchmark import *
+import sys,json,os,numpy as np; from benchmark import *
 if __name__=="__main__":
-    part,parts,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; C={(r['group'],r['seed']):r['cost'] for r in map(json.loads,open('results/benchmark.jsonl'))}
+    part,parts,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; C={(r['group'],r['seed']):r['cost'] for r in map(json.loads,open(os.environ.get('RESULTS','results')+'/benchmark.jsonl'))}
     with open(out,'a') as o:
         for i,(s,g_) in enumerate([(s,g) for s in range(10) for g in GROUPS]):
             if i%parts!=part: continue

@@ -91,7 +91,7 @@ def lower_bound(I,G,cuts=True,imitate=True,plan=None,solver='ipm',crossover=Fals
     price=np.maximum(red[held],0).sum()+(np.maximum(y[np.concatenate(im)],0).sum() if im else 0.)
     return dict(price=price,value=info.objective_function_value,safe=safe,x=np.array(sol.col_value)[:T],sec=time.time()-t0,rows=r,cols=ncol,status=str(st))
 def certified_gap(P,E):
-    """Distance between a plan's cost and the lower bound, valid although owners follow the graph's choices and not an exact equilibrium (Theorem 3(b)).
+    """Estimated gap between a plan's cost under the graph's choices and the lower bound of Theorem 3(b), which covers those choices and every exact equilibrium.
     The bound is lowered by its price per unit of slack times what owners could gain. Two standard errors are added to the simulated cost and gain."""
     d=max(E.gain,0)+2*E.gain_se if E.I.e>0 else 0.   # without premium pickups owners have no choice to make
     return (E.real+2*E.real_se)/max(lb-pr*d for lb,pr in P['bounds'])-1

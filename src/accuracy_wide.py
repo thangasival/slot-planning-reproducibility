@@ -6,7 +6,7 @@ import sys,json,time,os,numpy as np
 from planners import Graph; from ports import generate; from benchmark import instance; from demand import DGraph,base_plan,factor
 class Memory:
     """Equilibrium on the graph whose nodes are (day, last L pairs of gate state and demand level). L >= T is the full tree. Plain numpy, for J >= 1 demand levels."""
-    def __init__(self,I,z,f,L): self.I,self.z,self.f,self.L=I,np.asarray(z),np.asarray(f),L; self.J=len(z); self.M=2*self.J
+    def __init__(self,I,z,f,L): self.I,self.z,self.f,self.L=I,np.asarray(z),np.asarray(f),L; self.J=len(z); self.M=2*self.J; self.start=.5
     def solve(self,x,tol=1e-9,maxit=3000):
         I,J,M,L,T=self.I,self.J,self.M,self.L,self.I.T; a=1-I.nu; lev=[min(t+1,L) for t in range(T)]; n=[M**l for l in lev]; self.nodes=sum(n)
         op=np.repeat([0,1],J); xi=np.tile(self.z,2); fj=np.tile(self.f,2); P=[]; kid=[]
@@ -14,7 +14,7 @@ class Memory:
             c=np.arange(n[t])%M; po=np.where(op[c]==1,1-I.q,1-I.s)[:,None]; pr=np.where(op[None,:]==1,po,1-po)*fj[None,:]
             if t==0: P.append(np.where(op==1,1-I.q,I.q)*fj)
             if t<T-1: k=(np.arange(n[t])[:,None]*M+np.arange(M)[None,:])%n[t+1]; kid.append((k,pr)); P.append(np.bincount(k.ravel(),(P[t][:,None]*pr).ravel(),n[t+1]))
-        be=[np.full((n[t],I.m),.5) for t in range(T)]; step=1.; last=9.
+        be=[np.full((n[t],I.m),self.start) for t in range(T)]; step=1.; last=9.
         for it in range(maxit):
             cost=float(I.c@x); pi,rho=[],[]; b0=np.zeros((n[0],I.m))
             for t in range(T):
@@ -28,7 +28,7 @@ class Memory:
             if gap<tol: break
             if gap>.98*last: step=max(.02,step*.9)
             last=gap
-        self.cost,self.gap,self.it,self.pi,self.rho=cost,gap,it,pi,rho; return cost
+        self.be=be; self.cost,self.gap,self.it,self.pi,self.rho=cost,gap,it,pi,rho; return cost
     def odds(self,x): return self.pi,self.rho
 def main(out):
     C=[json.loads(l) for l in open(os.environ.get('RESULTS','results')+'/certificates.jsonl')]; o=open(out,'w'); w=lambda **r:(o.write(json.dumps(r)+'\n'),o.flush())

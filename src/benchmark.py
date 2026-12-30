@@ -12,10 +12,10 @@ def instance(group,seed,T=None):
     q=np.exp(r.uniform(np.log(.005),np.log(.15))); I=Instance(D[:,None]*h,w,r.uniform(0,30),100.,r.uniform(0,30),r.uniform(20,120),q,r.uniform(0,.8),nu=r.uniform(0,.2)); return (I,)+lognormal(r.uniform(.1,.5) if J>1 else 0,J)
 class Budget(Exception): pass
 def rivals(I,z,f,x0,B,seed,only=None):
-    """standard algorithms, all from the same start and stopped after B evaluations"""
-    G=DGraph(I,z,f,32); D=I.D; up=max(4*I.d.sum(1).max(),2*x0.max())
+    """standard algorithms, each with its own graph, all from the same start and stopped after at most B evaluations (L-BFGS-B often ends earlier by itself). Returns plan, seconds, evaluations"""
+    D=I.D; up=max(4*I.d.sum(1).max(),2*x0.max())
     def run(alg):
-        best=[1e99,None]; n=[0]
+        best=[1e99,None]; n=[0]; G=DGraph(I,z,f,32)
         def F(x):
             if n[0]>=B: raise Budget
             n[0]+=1; x=np.clip(np.asarray(x,float),0,up); c=G.solve(x,1e-5,300,cold=False)
@@ -24,7 +24,7 @@ def rivals(I,z,f,x0,B,seed,only=None):
         t=time.time()
         try: alg(F)
         except Budget: pass
-        return best[1],time.time()-t
+        return best[1],time.time()-t,n[0]
     def nm(F):
         while True: minimize(F,x0,method='Nelder-Mead',options=dict(maxfev=10**9,maxiter=10**9,adaptive=True,initial_simplex=np.vstack([x0]+[x0+.2*D*e for e in np.eye(I.T)]),xatol=1e-3*D,fatol=1e-4)); break
     def bfgs(F): minimize(F,x0,method='L-BFGS-B',bounds=[(0,up)]*I.T,options=dict(maxfun=10**9,maxiter=10**6,eps=.01*D))
@@ -38,7 +38,7 @@ def one(group,seed):
     I,z,f=instance(group,seed); P=plan(I,z,f); J=lambda x:judge(I,x,z,f); E=J(P['x']); b=E.real; G=DGraph(I,z,f,32); x0=base_plan(I); k=factor(G,x0); B=P['evals']
     r=dict(group=group,seed=seed,T=I.T,m=I.m,J=len(z),q=I.q,cost=b,gap=b/P['lb']-1,gain=E.gain/b,evals=B,sec=P['sec'],search_sec=P['search_sec'],lp_rows=P['lp'][0],lp_cols=P['lp'][1],lp_sec=P['lp'][2],start=J(k*x0).real/b-1,no_closures=J(x0).real/b-1)
     t=time.time(); y=neediest(I,z,f); r['neediest']=J(y).real/b-1; r['neediest_scaled']=J(factor(G,y)*y).real/b-1; r['neediest_sec']=time.time()-t
-    for a,(x,s) in rivals(I,z,f,k*x0,B,seed).items(): r[a]=J(x).real/b-1; r[a+'_sec']=s
+    for a,(x,s,n) in rivals(I,z,f,k*x0,B,seed).items(): r[a]=J(x).real/b-1; r[a+'_sec']=s; r[a+'_evals']=n
     return r
 if __name__=="__main__":
     part,parts,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]

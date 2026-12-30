@@ -1,6 +1,7 @@
 """Neediest-first linear program for all 300 instances: loss of its own best round, and the smallest loss of any round (chosen with hindsight)."""
-import csv,sys,json; from planners import *; from ports import *
-R=[dict(r,nu=0.) for r in csv.DictReader(open('results/main_100_instances.csv'))]+list(csv.DictReader(open('results/noshow_200_instances.csv')))
+import csv,os,sys,json; from planners import *; from ports import *
+P=os.environ.get('RESULTS','results')+'/'
+R=[dict(r,nu=0.) for r in csv.DictReader(open(P+'main_100_instances.csv'))]+list(csv.DictReader(open(P+'noshow_200_instances.csv')))
 if __name__=="__main__":
     a,b=int(sys.argv[1]),int(sys.argv[2])
     with open(sys.argv[3],'w') as f:

@@ -1,7 +1,7 @@
 """What each family of cuts adds to the lower bound, and how planning time grows with the horizon."""
 import numpy as np, time, sys; from planners import *; from ports import *; from demand import certificate
 if __name__=="__main__":
-    print('certified gap in % by cuts used, mean of 4 cases (2 ports, seeds 1-2)')
+    print('gap to the bound of Theorem 3(a) in % by cuts used, mean of 4 cases (2 ports, seeds 1-2)')
     for nu in (0.,.05):
         for q in (.01,.02,.05,.10):
             A=[]

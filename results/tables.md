@@ -6,21 +6,21 @@ Table 6. Extra cost over the best plan found (%). Medians of 20 instances per ce
 |  | Closures ignored | 0.0 | 1.7 | 8.6 | 30.9 | 60.4 |
 |  | Even buffer | 0.0 | 1.4 | 2.8 | 4.1 | 5.0 |
 |  | Calendar known | 0.0 | 0.1 | 0.2 | 0.4 | 0.5 |
-|  | Certified gap of our plan | 2.8 | 3.4 | 2.6 | 1.4 | 1.0 |
+|  | Gap of our plan to the bound | 2.8 | 3.4 | 2.6 | 1.4 | 1.0 |
 | 5% | Neediest-first linear program | 0.0 | 1.5 | 2.7 | 3.7 | 4.0 |
 |  | Closures ignored | 0.0 | 1.5 | 7.7 | 28.7 | 56.8 |
 |  | Even buffer | 0.0 | 1.2 | 2.6 | 3.8 | 4.7 |
 |  | No-shows ignored | 7.3 | 4.3 | 2.2 | 0.9 | 0.4 |
 |  | No-shows ignored, then scaled | 2.1 | 1.1 | 0.6 | 0.3 | 0.2 |
-|  | Certified gap of our plan | 1.9 | 2.1 | 1.8 | 1.3 | 1.0 |
+|  | Gap of our plan to the bound | 1.9 | 2.1 | 1.8 | 1.3 | 1.0 |
 | 14% | Neediest-first linear program | 0.0 | 1.1 | 2.4 | 3.6 | 4.0 |
 |  | Closures ignored | 0.0 | 1.1 | 6.4 | 24.9 | 50.3 |
 |  | Even buffer | 0.0 | 1.0 | 2.2 | 3.3 | 4.1 |
 |  | No-shows ignored | 84.2 | 30.1 | 13.3 | 5.2 | 2.5 |
 |  | No-shows ignored, then scaled | 4.5 | 2.6 | 1.5 | 0.9 | 0.6 |
-|  | Certified gap of our plan | 1.2 | 1.5 | 1.5 | 1.2 | 0.9 |
+|  | Gap of our plan to the bound | 1.2 | 1.5 | 1.5 | 1.2 | 0.9 |
 
-Table 4. Certified gap (%) by the cuts used. Means of four instances.
+Table 4. Gap to the bound of Theorem 3(a) (%) by the cuts used. Means of four instances.
 
 | No-shows | Cuts | 1% | 2% | 5% | 10% |
 |:--|:--|--:|--:|--:|--:|
@@ -39,7 +39,7 @@ Table B.1. Smallest and largest values behind each median of Table 6, and slots 
 |  | Closures ignored | 0.0 | 1.1–2.1 | 7.1–9.7 | 27.4–34.2 | 55.1–66.2 |
 |  | Even buffer | 0.0 | 1.0–1.6 | 2.3–3.4 | 3.3–5.6 | 4.0–7.8 |
 |  | Calendar known | 0.0 | 0.0–0.1 | 0.1–0.3 | 0.3–0.6 | 0.4–0.7 |
-|  | Certified gap of our plan | 2.6–3.0 | 3.3–3.6 | 2.5–2.7 | 1.4–1.5 | 1.0–1.1 |
+|  | Gap of our plan to the bound | 2.6–3.0 | 3.3–3.6 | 2.5–2.7 | 1.4–1.5 | 1.0–1.1 |
 |  | Slots per box, our plan | 1.00 | 1.05–1.07 | 1.14–1.17 | 1.36–1.40 | 1.64–1.68 |
 |  | Slots per box, neediest-first | 1.00 | 1.00 | 1.04–1.06 | 1.18–1.22 | 1.38–1.42 |
 | 5% | Neediest-first linear program | 0.0 | 1.0–1.8 | 2.1–3.3 | 3.1–4.4 | 3.6–4.6 |
@@ -47,7 +47,7 @@ Table B.1. Smallest and largest values behind each median of Table 6, and slots 
 |  | Even buffer | 0.0 | 0.9–1.5 | 2.1–3.1 | 3.0–5.1 | 3.6–7.1 |
 |  | No-shows ignored | 7.0–7.5 | 4.0–4.6 | 1.8–2.7 | 0.7–1.0 | 0.3–0.5 |
 |  | No-shows ignored, then scaled | 1.5–2.9 | 0.7–1.8 | 0.5–0.9 | 0.2–0.5 | 0.1–0.3 |
-|  | Certified gap of our plan | 1.7–2.0 | 2.0–2.3 | 1.7–1.9 | 1.2–1.3 | 0.9–1.0 |
+|  | Gap of our plan to the bound | 1.7–2.0 | 2.0–2.3 | 1.7–1.9 | 1.2–1.3 | 0.9–1.0 |
 |  | Slots per box, our plan | 1.05 | 1.10–1.12 | 1.19–1.22 | 1.42–1.46 | 1.70–1.75 |
 |  | Slots per box, neediest-first | 1.05 | 1.05 | 1.09–1.12 | 1.24–1.28 | 1.44–1.48 |
 | 14% | Neediest-first linear program | 0.0 | 0.7–1.4 | 2.1–3.0 | 3.3–4.1 | 3.6–4.4 |
@@ -55,7 +55,7 @@ Table B.1. Smallest and largest values behind each median of Table 6, and slots 
 |  | Even buffer | 0.0 | 0.7–1.2 | 1.8–2.6 | 2.6–4.3 | 3.1–6.0 |
 |  | No-shows ignored | 75.9–98.7 | 26.6–34.4 | 10.2–16.4 | 4.2–5.7 | 2.1–2.8 |
 |  | No-shows ignored, then scaled | 3.3–6.8 | 1.8–4.4 | 1.1–2.6 | 0.6–1.4 | 0.4–0.8 |
-|  | Certified gap of our plan | 1.1–1.3 | 1.5–1.6 | 1.4–1.5 | 1.1–1.2 | 0.9 |
+|  | Gap of our plan to the bound | 1.1–1.3 | 1.5–1.6 | 1.4–1.5 | 1.1–1.2 | 0.9 |
 |  | Slots per box, our plan | 1.16 | 1.21–1.23 | 1.30–1.34 | 1.54–1.58 | 1.83–1.89 |
 |  | Slots per box, neediest-first | 1.16 | 1.16 | 1.20–1.22 | 1.34–1.38 | 1.54–1.59 |
 
@@ -98,19 +98,20 @@ Table 2. Results on the 60 general instances (%).
 | Group | A | B | C | D | E | F | All |
 |:------|--:|--:|--:|--:|--:|--:|--:|
 | Days / classes / demand levels | 14/2/3 | 28/3/1 | 28/3/3 | 28/5/3 | 28/8/3 | 56/3/3 | |
-| *Certified gap*, median | 1.0 | 1.1 | 0.8 | 1.0 | 2.5 | 3.1 | 1.4 |
-| *Certified gap*, largest | 3.5 | 8.7 | 2.1 | 3.9 | 4.0 | 7.2 | 8.7 |
+| *Gap to lower bound*, median | 1.0 | 1.1 | 0.8 | 1.0 | 2.5 | 3.1 | 1.4 |
+| *Gap to lower bound*, largest | 3.5 | 8.7 | 2.1 | 3.9 | 4.0 | 7.2 | 8.7 |
 | No-closure plan | 17.3 | 8.0 | 33.5 | 24.9 | 34.5 | 29.1 | 23.4 |
 | No-closure plan times best factor | 0.5 | 1.1 | 0.5 | 0.6 | 0.7 | 0.5 | 0.7 |
 | Neediest-first | 0.9 | 2.8 | 1.9 | 2.5 | 4.1 | 2.1 | 2.3 |
+| – the same, largest | 4.1 | 8.6 | 10.2 | 14.8 | 26.6 | 33.2 | 33.2 |
 | – best round in hindsight | 0.9 | 1.9 | 1.4 | 2.2 | 4.0 | 1.9 | 1.8 |
-| – the same, largest | 3.5 | 7.9 | 9.2 | 13.8 | 22.3 | 14.4 | 22.3 |
+| – hindsight, largest | 3.5 | 7.9 | 9.2 | 13.8 | 22.3 | 14.4 | 22.3 |
 | Neediest-first times best factor | 0.4 | 0.8 | 0.4 | 0.6 | 0.4 | 0.3 | 0.5 |
 | Nelder–Mead | 0.00 | 0.07 | 0.00 | 0.02 | -0.01 | 0.02 | 0.01 |
-| Powell | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.00 | 0.01 |
-| L-BFGS-B | 0.03 | 0.16 | 0.00 | 0.03 | 0.02 | 0.18 | 0.03 |
+| Powell | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 |
+| L-BFGS-B | 0.02 | 0.16 | 0.01 | 0.01 | 0.02 | 0.18 | 0.02 |
 | Differential evolution | 0.01 | 0.16 | 0.04 | 0.06 | 0.07 | 0.15 | 0.08 |
-| CMA-ES | 0.00 | 0.02 | -0.01 | 0.00 | 0.00 | -0.02 | 0.00 |
+| CMA-ES | 0.00 | 0.02 | -0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
 | Plan evaluations | 1,202 | 2,801 | 2,491 | 2,472 | 2,643 | 5,254 | 2,586 |
 | Seconds, total | 1 | 2 | 8 | 18 | 44 | 51 | 13 |
 | Seconds, search only | 1 | 2 | 4 | 6 | 9 | 27 | 5 |
@@ -150,11 +151,11 @@ Table 7. Uncertain demand: extra cost over our plan (%).
 |  | – times best factor | 0.2 | 0.4 | 0.6 | 0.5 |
 |  | No-closure plan | 11.7 | 18.2 | 37.0 | 62.4 |
 |  | – times best factor | 0.4 | 0.9 | 2.4 | 3.8 |
-|  | *Certified gap of our plan* | 2.4 | 2.1 | 1.7 | 1.4 |
+|  | *Gap of our plan to the bound* | 2.4 | 2.1 | 1.7 | 1.4 |
 | 40% | Ours, given only the forecast | 20.4 | 12.7 | 5.1 | 2.3 |
 |  | – times best factor | 1.5 | 2.2 | 2.0 | 1.2 |
 |  | Neediest-first | 3.3 | 3.3 | 4.0 | 4.8 |
 |  | – times best factor | 0.4 | 0.4 | 0.4 | 0.3 |
 |  | No-closure plan | 36.0 | 41.3 | 55.9 | 74.6 |
 |  | – times best factor | 0.4 | 0.4 | 0.9 | 2.4 |
-|  | *Certified gap of our plan* | 1.9 | 1.8 | 1.6 | 1.4 |
+|  | *Gap of our plan to the bound* | 1.9 | 1.8 | 1.6 | 1.4 |

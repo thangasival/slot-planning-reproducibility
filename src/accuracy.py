@@ -1,5 +1,5 @@
 """Accuracy of the reset graph: against the exact history tree (13 days), against replay on true histories (28 days), over the horizon, and the decay rate of Theorem 2."""
-import json, csv, sys, time, numpy as np; from planners import *; from ports import *
+import json, csv, os, sys, time, numpy as np; from planners import *; from ports import *
 rows=[]
 def add(table,label,A,ref=None,exact=None,sec=None):
     r=dict(table=table,label=label,states=int(A.nodes),predicted_error=100*(A.cost/(ref or A.real)-1),realised_error=100*(A.real/ref-1) if ref else '',gain_bound=100*A.gain/A.real,gain_se=100*A.gain_se/A.real,exact_gain=100*exact/A.real if exact is not None else '',guaranteed_cost_error=100*A.costerr/A.real,merged_probability_per_day=A.mergedprob/A.I.T,ms=1000*sec if sec else ''); rows.append(r); print('  '.join('%s %s'%(k,('%.4f'%v if isinstance(v,float) else v)) for k,v in r.items() if v!=''),flush=True)
@@ -7,9 +7,9 @@ for q in (.02,.10):
     I=generate('Sydney',(q,1-7/16),1,T=13); P=plan(I,rounds=1); x=P['x']; F=Graph(I,floor=0,L=13); zf=F.solve(x,1e-10,20000); print('13 days q=%.2f, exact tree %d states merged at resets, 16382 without'%(q,F.nodes))
     for M in (4,6,8,10): A=Graph(I,floor=0,L=M,M=M,bylast=True); A.solve(x); A.certify(); add('13d q=%.2f'%q,'memory %d days'%M,A,zf,A.exact_gain())
     for K in (8,16,32,64,128,256): A=Graph(I,classes=K); A.solve(x); A.certify(); add('13d q=%.2f'%q,'%d classes'%K,A,zf,A.exact_gain())
-R=[json.loads(l) for l in open('results/main_plans.jsonl')]
+R=[r for r in map(json.loads,open(os.environ.get('RESULTS','results')+'/certificates.jsonl')) if r['set']=='known' and r['nu']==0]
 for q in (7/1490,.02,.10):
-    r=[r for r in R if r['port']=='Sydney' and r['seed']==1 and r['q']==q][0]; I=generate('Sydney',(q,1-7/16),1); x=np.array(r['x']); print('28 days q=%.4f slots per box %.3f'%(q,x.sum()/I.d.sum()))
+    r=[r for r in R if r['port']=='Sydney' and r['seed']==1 and abs(r['q']-q)<1e-9][0]; I=generate('Sydney',(q,1-7/16),1); x=np.array(r['x']); print('28 days q=%.4f slots per box %.3f'%(q,x.sum()/I.d.sum()))
     for M in (6,8,10,12): A=Graph(I,floor=0,L=M,M=M,bylast=True); t=time.time(); A.solve(x); s=time.time()-t; A.certify(100000); add('28d q=%.4f'%q,'memory %d days'%M,A,sec=s)
     for K in (16,64,256): A=Graph(I,classes=K); t=time.time(); A.solve(x); s=time.time()-t; A.certify(100000); add('28d q=%.4f'%q,'%d classes'%K,A,exact=A.exact_gain() if K==64 else None,sec=s)
 for q in (.02,.10):

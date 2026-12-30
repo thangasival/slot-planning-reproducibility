@@ -5,7 +5,7 @@ _F=C.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'foresight.so'
 _F.fs_new.restype=C.c_void_p; _F.fs_new.argtypes=[C.c_int]*3+[C.c_char_p,_P]+[C.c_double]*5+[_P]*3; _F.fs_search.restype=C.c_double; _F.fs_search.argtypes=[C.c_void_p,_P,_P,C.c_int,C.c_int,C.c_double,C.POINTER(C.c_int)]; _F.fs_free.argtypes=[C.c_void_p]
 def _p(x): return x.ctypes.data_as(_P)
 def plan(I,classes=64,rounds=2):
-    """Slot plan with a certificate: search from three starts, polish, then a lower bound on the plan's own reset graph (whose plan is tried as a new start)."""
+    """Slot plan with a lower bound: search from three starts, polish, then a lower bound on the plan's own reset graph (whose plan is tried as a new start)."""
     S=Graph(I,classes=classes); D=no_closures(I); t0=time.time(); starts=[D,1.3*D,lower_bound(I,merge_graph(I,4),imitate=False)['x']]; r=[S.search(x,steps=(.3,.1,.03,.01),reach=0) for x in starts]; spread=max(a[0] for a in r)/min(a[0] for a in r)-1
     z,x=S.search(min(r,key=lambda a:a[0])[1],steps=(.03,.01,.003),reach=2); lb=-1e99; bounds=[]
     for k in range(rounds):

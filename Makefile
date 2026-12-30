@@ -1,11 +1,11 @@
 # make            build, check the stored results, draw tables and figures (under a minute)
 # make verify     also recompute six instances from scratch (about 3 minutes)
 # make test       second implementation, brute force, lower-bound tests (about 6 minutes)
-# make rerun      recompute everything into rerun/ (several core-hours; use make -j N rerun)
+# make rerun      recompute everything into rerun/ (about five hours with make -j2 rerun)
 PY ?= python3
 CFLAGS ?= -O3 -march=native -ffast-math
 export OMP_NUM_THREADS = 1
-LIBS = src/resetgraph.so src/foresight.so src/randomdemand.so
+LIBS = src/resetgraph.so src/foresight.so src/randomdemand.so src/orderedslots.so
 PARTS = 0 1 2 3 4 5 6 7
 .PHONY: all build verify test tables figures rerun clean
 all: build
@@ -37,18 +37,22 @@ rerun/bayport.txt: $(LIBS) ; mkdir -p rerun; $(PY) src/bayport.py > $@
 rerun/certificates.jsonl: $(LIBS)
 	mkdir -p rerun; rm -f $@.tmp; $(PY) src/certificates.py 0 1 $@.tmp && mv $@.tmp $@
 rerun/accuracy_wide.jsonl: rerun/certificates.jsonl ; RESULTS=rerun $(PY) src/accuracy_wide.py $@.tmp && mv $@.tmp $@
-rerun/accuracy.csv: $(LIBS) ; mkdir -p rerun; $(PY) src/accuracy.py $@
+rerun/accuracy.csv: rerun/certificates.jsonl ; RESULTS=rerun $(PY) src/accuracy.py $@
 rerun/figure3_plans.csv: $(LIBS) ; mkdir -p rerun; $(PY) src/figure_data.py $@
 ROBUST = rescaled misestimated whole_boxes uncertain benchmark benchmark_rounds
 $(ROBUST:%=rerun/%.jsonl): rerun/%.jsonl: $(LIBS)
-	mkdir -p rerun; rm -f $@.tmp; $(PY) src/$*.py 0 1 $@.tmp && mv $@.tmp $@
+	mkdir -p rerun; rm -f $@.tmp; RESULTS=rerun $(PY) src/$*.py 0 1 $@.tmp && mv $@.tmp $@
 rerun/benchmark_rounds.jsonl: rerun/benchmark.jsonl
-rerun/neediest_first_rounds.jsonl: $(LIBS) ; mkdir -p rerun; $(PY) src/refine_nf.py 0 1 $@.tmp && mv $@.tmp $@
+CHECKS = response intervals serviceorder foresight_samples choices
+$(CHECKS:%=rerun/%.jsonl): rerun/%.jsonl: rerun/certificates.jsonl
+	rm -f $@.tmp; RESULTS=rerun $(PY) src/$*.py 0 1 $@.tmp && mv $@.tmp $@
+rerun/foresight.jsonl: rerun/foresight_samples.jsonl ; cp $< $@
+rerun/collected: $(PARTS:%=rerun/raw/main%.jsonl) $(PARTS:%=rerun/raw/noshow%.jsonl) ; $(PY) src/collect.py rerun/raw rerun && touch $@
+rerun/neediest_first_rounds.jsonl: rerun/collected ; RESULTS=rerun $(PY) src/refine_nf.py 0 1 $@.tmp && mv $@.tmp $@
 rerun/general_instances.jsonl: $(LIBS) ; mkdir -p rerun; rm -f $@.tmp; $(PY) src/benchmark_library.py 0 1 $@.tmp && mv $@.tmp $@
 rerun/scaling.json: $(LIBS) ; mkdir -p rerun; $(PY) src/scaling.py $@
-rerun: rerun/scaling.json rerun/neediest_first_rounds.jsonl rerun/general_instances.jsonl $(ROBUST:%=rerun/%.jsonl) $(PARTS:%=rerun/raw/main%.jsonl) $(PARTS:%=rerun/raw/noshow%.jsonl) rerun/sensitivity.txt rerun/ablation.txt rerun/tianjin.txt rerun/bayport.txt rerun/accuracy.csv rerun/accuracy_wide.jsonl rerun/figure3_plans.csv
-	$(PY) src/collect.py rerun/raw rerun
+rerun: $(CHECKS:%=rerun/%.jsonl) rerun/foresight.jsonl rerun/scaling.json rerun/neediest_first_rounds.jsonl rerun/general_instances.jsonl $(ROBUST:%=rerun/%.jsonl) $(PARTS:%=rerun/raw/main%.jsonl) $(PARTS:%=rerun/raw/noshow%.jsonl) rerun/sensitivity.txt rerun/ablation.txt rerun/tianjin.txt rerun/bayport.txt rerun/accuracy.csv rerun/accuracy_wide.jsonl rerun/figure3_plans.csv
 	$(PY) src/apply_certificates.py rerun
 	RESULTS=rerun $(PY) src/tables.py > rerun/tables.md
-	diff results/tables.md rerun/tables.md && echo "rerun reproduces every table"
+	$(PY) src/compare_tables.py results/tables.md rerun/tables.md
 clean: ; rm -rf src/*.so src/__pycache__ rerun

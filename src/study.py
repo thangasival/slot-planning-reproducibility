@@ -8,8 +8,8 @@ def table2():
     B=L('benchmark.jsonl'); H=hind(); G=[g for g in 'ABCDEF']; S={g:[r for r in B if r['group']==g] for g in G}; o=['| Group | A | B | C | D | E | F | All |','|:------|--:|--:|--:|--:|--:|--:|--:|']
     row=lambda n,f:o.append('| %s | %s |'%(n,' | '.join(f(S[g]) for g in G)+' | '+f(B)))
     o.append('| Days / classes / demand levels | '+' | '.join('%d/%d/%d'%(S[g][0]['T'],S[g][0]['m'],S[g][0]['J']) for g in G)+' | |')
-    row('*Certified gap*, median',lambda R:f1(md(R,'gap'))); row('*Certified gap*, largest',lambda R:f1(mx(R,'gap')))
-    row('No-closure plan',lambda R:f1(md(R,'no_closures'))); row('No-closure plan times best factor',lambda R:f1(md(R,'start'))); row('Neediest-first',lambda R:f1(md(R,'neediest'))); row('– best round in hindsight',lambda R:f1(100*np.median([H[r['group'],r['seed']] for r in R]))); row('– the same, largest',lambda R:f1(100*max(H[r['group'],r['seed']] for r in R))); row('Neediest-first times best factor',lambda R:f1(md(R,'neediest_scaled')))
+    row('*Gap to lower bound*, median',lambda R:f1(md(R,'gap'))); row('*Gap to lower bound*, largest',lambda R:f1(mx(R,'gap')))
+    row('No-closure plan',lambda R:f1(md(R,'no_closures'))); row('No-closure plan times best factor',lambda R:f1(md(R,'start'))); row('Neediest-first',lambda R:f1(md(R,'neediest'))); row('– the same, largest',lambda R:f1(mx(R,'neediest'))); row('– best round in hindsight',lambda R:f1(100*np.median([H[r['group'],r['seed']] for r in R]))); row('– hindsight, largest',lambda R:f1(100*max(H[r['group'],r['seed']] for r in R))); row('Neediest-first times best factor',lambda R:f1(md(R,'neediest_scaled')))
     for k,n in RIV: row(n,lambda R,k=k:f2(md(R,k)))
     row('Plan evaluations',lambda R:'{:,.0f}'.format(np.median([r['evals'] for r in R]))); row('Seconds, total',lambda R:'%.0f'%np.median([r['sec'] for r in R])); row('Seconds, search only',lambda R:'%.0f'%np.median([r['search_sec'] for r in R]))
     return '\n'.join(o)
@@ -24,7 +24,7 @@ def table7():
     U=L('uncertain.jsonl'); o=['| Demand noise | Plan | 1% | 2% | 5% | 10% |','|:-----|:------|--:|--:|--:|--:|']
     for cv in (.2,.4):
         R=lambda q:[r for r in U if r['q']==q and r['cv']==cv]
-        for i,(k,n) in enumerate((('known','Ours, given only the forecast'),('known_scaled','– times best factor'),('neediest','Neediest-first'),('neediest_scaled','– times best factor'),('simple','No-closure plan'),('simple_scaled','– times best factor'),('gap','*Certified gap of our plan*'))):
+        for i,(k,n) in enumerate((('known','Ours, given only the forecast'),('known_scaled','– times best factor'),('neediest','Neediest-first'),('neediest_scaled','– times best factor'),('simple','No-closure plan'),('simple_scaled','– times best factor'),('gap','*Gap of our plan to the bound*'))):
             o.append('| %s | %s | %s |'%('%d%%'%(100*cv) if i==0 else '',n,' | '.join(f1(md(R(q),k)) for q in QS)))
     return '\n'.join(o)
 def rng(v,f): a,b=f(min(v)),f(max(v)); return a,b

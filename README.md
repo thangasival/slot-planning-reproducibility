@@ -10,7 +10,7 @@ Needs Linux or macOS, a C compiler, make and Python 3.11 or later.
     make            # build, check the stored results, redraw tables and figures (under a minute)
     make verify     # also recompute six of the 300 instances from scratch (about 1 to 3 minutes)
     make test       # second implementation, brute force, lower-bound tests (a few minutes)
-    make -j4 rerun  # recompute everything into rerun/ and compare the tables (several core-hours)
+    make -j4 rerun  # recompute everything into rerun/ and compare the tables (about five hours on two cores)
 
 `make rerun` splits the instances into parts, so a run that stops can be started again. Results are deterministic (fixed seeds). A different compiler, processor or solver version can change late digits; if `make verify` fails for that reason, try `make clean` and `make CFLAGS="-O2" verify`.
 
@@ -20,7 +20,7 @@ Needs Linux or macOS, a C compiler, make and Python 3.11 or later.
 |---|---|---|
 | Table 5 | src/ports.py (each input marked DATA or ASSUMED, with its source) | |
 | Tables 2 to 4, 6, 7, B.1 to B.3 | src/tables.py | results/tables.md |
-| Instances without no-shows | src/experiments.py, then src/collect.py | results/main_100_instances.csv, results/main_plans.jsonl (the plans) |
+| Instances without no-shows | src/experiments.py, then src/collect.py | results/main_100_instances.csv |
 | Instances with no-shows | src/noshow.py, then src/collect.py | results/noshow_200_instances.csv |
 | Neediest-first program, every round | src/refine_nf.py | results/neediest_first_rounds.jsonl |
 | Cuts and run time (Table 4, Section 6.4) | src/ablation.py | results/ablation.txt |
@@ -40,7 +40,13 @@ Needs Linux or macOS, a C compiler, make and Python 3.11 or later.
 | Figures 1 to 4 | src/figures.py (Figure 4 data: src/figure_data.py) | figures/ |
 | Numbers quoted in the text | src/verify.py | |
 | Second implementations and tests of the bound (Section 6.4) | src/check_independent.py, src/check_bound.py, src/check_demand.py, src/check_near.py | |
-| Certified gaps of all 440 plans (Theorem 3(b)) | src/certificates.py, then src/apply_certificates.py | results/certificates.jsonl |
+| Computed choices against the exact equilibrium (Section 6.4) | src/response.py | results/response.jsonl |
+| Reliability of the simulated gaps, reach of Theorems 1(b) and 2(b), all gate histories (Sections 4.3 and 6.4) | src/intervals.py | results/intervals.jsonl |
+| Why the neediest-first program loses, partly ordered booking (Section 6.2) | src/serviceorder.py, src/orderedslots.c | results/serviceorder.jsonl |
+| Other choice rules and end charges (Section 7.6) | src/choices.py, src/orderedslots.c | results/choices.jsonl |
+| Calendar known, 400 and 4,000 samples (Section 7.3) | src/foresight_samples.py | results/foresight.jsonl |
+| Comparison of rerun tables with the stored ones | src/compare_tables.py | |
+| Gaps of all 440 plans to the lower bound (Theorem 3(b)) | src/certificates.py, then src/apply_certificates.py | results/certificates.jsonl |
 
 ## The method in the code
 
@@ -56,7 +62,7 @@ Run a single case from the src folder:
     from planners import *; from ports import generate
     I = generate('Sydney', (.02, .5625), seed=1, nu=.05)   # closure chance, stays closed; nu = no-show chance
     p = plan(I); E = judge(I, p['x']); print(E.real)       # cost
-    from demand import certificate; print(certificate(I, p))   # certified gap
+    from demand import certificate; print(certificate(I, p))   # gap to the lower bound
 
 In the code `nu` is the no-show chance, written as mu in the article.
 
@@ -69,7 +75,7 @@ In the code `nu` is the no-show chance, written as mu in the article.
 | data/general_instances.jsonl | 60 random instances, one per line, with our plan, its cost and a lower bound; made by src/benchmark_library.py |
 | data/closures.csv | Gate closures found in public notices and news, one source per row; not a complete record |
 
-Column names in results: cost (USD over 28 days), gap (certified gap, Theorem 3(b)), plain_gap (distance to the bound of Theorem 3(a)), gain (bound on what owners could gain by deviating); need_first, ignore, buffer, two_stage, skip_noshows and scaled are the extra costs of the compared methods; columns ending in _slots are slots per ready box. Values are fractions, so 0.034 is 3.4%. The need_first columns in the stored tables come from src/refine_nf.py. need_first_best_round exists only there.
+Column names in results: cost (USD over 28 days), gap (estimated gap to the lower bound, Theorem 3(b)), plain_gap (distance to the bound of Theorem 3(a)), gain (bound on what owners could gain by deviating); need_first, ignore, buffer, two_stage, skip_noshows and scaled are the extra costs of the compared methods; columns ending in _slots are slots per ready box. Values are fractions, so 0.034 is 3.4%. The need_first columns in the stored tables come from src/refine_nf.py. need_first_best_round exists only there.
 
 ## License
 
